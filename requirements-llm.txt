@@ -1,0 +1,4 @@
+# Optional providers (pick what you use)
+langchain-openai>=0.2        # LLM_PROVIDER=openai
+langchain-aws>=0.2           # LLM_PROVIDER=bedrock
+sentence-transformers>=3.0   # EMBEDDING_PROVIDER=sentence-transformers

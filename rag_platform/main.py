@@ -58,7 +58,7 @@ async def add_request_telemetry(request: Request, call_next):
 
 
 @app.get("/health")
-def health(request: Request):
+def health(request: Request) -> dict[str, object]:
     p: RAGPipeline = request.app.state.pipeline
     return {
         "status": "ok",
@@ -72,7 +72,7 @@ def health(request: Request):
 
 
 @app.post("/ingest")
-def ingest(body: IngestRequest, request: Request):
+def ingest(body: IngestRequest, request: Request) -> dict[str, object]:
     p: RAGPipeline = request.app.state.pipeline
     counts = {d.doc_id: p.ingest_document(d.doc_id, d.text) for d in body.documents}
     p.save()
@@ -80,7 +80,7 @@ def ingest(body: IngestRequest, request: Request):
 
 
 @app.post("/query")
-def query(body: QueryRequest, request: Request):
+def query(body: QueryRequest, request: Request) -> dict[str, object]:
     p: RAGPipeline = request.app.state.pipeline
     if len(p.store) == 0:
         raise HTTPException(status_code=409, detail="Index is empty. POST documents to /ingest first.")
@@ -88,7 +88,7 @@ def query(body: QueryRequest, request: Request):
 
 
 @app.post("/evaluate")
-def run_evaluation(body: EvaluateRequest, request: Request):
+def run_evaluation(body: EvaluateRequest, request: Request) -> dict[str, object]:
     p: RAGPipeline = request.app.state.pipeline
     if len(p.store) == 0:
         raise HTTPException(status_code=409, detail="Index is empty. POST documents to /ingest first.")
@@ -97,5 +97,5 @@ def run_evaluation(body: EvaluateRequest, request: Request):
 
 
 @app.get("/metrics")
-def metrics(request: Request):
+def metrics(request: Request) -> dict[str, object]:
     return request.app.state.pipeline.metrics.snapshot()
